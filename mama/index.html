@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>С Днём матери! 💖</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            min-height: 100dvh;
+            background: linear-gradient(160deg, #fff0f5 0%, #ffdde1 50%, #f8c8dc 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            padding: 24px 20px;
+            color: #4a2532;
+        }
+
+        /* Контейнер для фоновых сердечек и салюта */
+        #hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        /* Падающие сердечки на фоне */
+        .bg-heart {
+            position: absolute;
+            top: -10%;
+            color: rgba(255, 105, 145, 0.45);
+            user-select: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.7;
+            }
+            85% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(115vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Карточка с текстом */
+        .card {
+            position: relative;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 28px;
+            padding: 32px 24px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(214, 90, 128, 0.15);
+            margin: auto 0;
+        }
+
+        .icon-top {
+            font-size: 42px;
+            margin-bottom: 12px;
+            display: inline-block;
+            opacity: 0;
+            animation: fadeUp 0.9s ease-out 0.2s forwards, pulse 2.5s infinite ease-in-out 1.2s;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 34px;
+            line-height: 1.15;
+            color: #c23b68;
+            margin-bottom: 18px;
+            opacity: 0;
+            animation: fadeUp 0.9s ease-out 0.6s forwards;
+        }
+
+        p {
+            font-size: 15.5px;
+            line-height: 1.65;
+            color: #5c3340;
+            margin-bottom: 14px;
+            opacity: 0;
+        }
+
+        p:nth-of-type(1) {
+            animation: fadeUp 0.9s ease-out 1.1s forwards;
+        }
+
+        p:nth-of-type(2) {
+            animation: fadeUp 0.9s ease-out 1.6s forwards;
+            margin-bottom: 0;
+        }
+
+        /* Скрытая финальная надпись после нажатия кнопки */
+        #love-message {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px dashed rgba(194, 59, 104, 0.3);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+            font-weight: 600;
+            font-style: italic;
+            color: #d62865;
+            display: none;
+animation: popIn 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.7);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Кнопка внизу */
+        .bottom-area {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 400px;
+            padding-bottom: 10px;
+            opacity: 0;
+            animation: fadeUp 0.9s ease-out 2.1s forwards;
+        }
+
+        .magic-btn {
+            width: 100%;
+            padding: 17px 24px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #ff6b95 0%, #d83a6f 100%);
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            box-shadow: 0 10px 25px rgba(216, 58, 111, 0.38);
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .magic-btn:active {
+            transform: scale(0.96);
+            box-shadow: 0 5px 15px rgba(216, 58, 111, 0.3);
+        }
+
+        /* Частицы салюта */
+        .burst-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 10;
+            user-select: none;
+            animation: burst 1.4s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+        }
+
+        @keyframes burst {
+            0% {
+                transform: translate(-50%, -50%) scale(0.3);
+                opacity: 1;
+            }
+            70% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.2) rotate(var(--rot));
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hearts-container"></div>
+
+    <main class="card">
+        <div class="icon-top">🌷</div>
+        <h1>С Днём матери, родная!</h1>
+        <p>Спасибо тебе за бесконечное тепло, нежность, терпение и заботу, которыми ты согреваешь каждый мой день.</p>
+        <p>Пусть твои глаза всегда сияют от счастья, здоровье будет крепким, а на душе царят гармония и весна!</p>
+        <div id="love-message">Я тебя очень люблю, мамочка! ❤️</div>
+    </main>
+
+    <div class="bottom-area">
+        <button class="magic-btn" id="celebrate-btn">Нажми сюда ✨</button>
+    </div>
+
+    <script>
+        const container = document.getElementById('hearts-container');
+        const btn = document.getElementById('celebrate-btn');
+        const loveMessage = document.getElementById('love-message');
+        const heartSymbols = ['❤️', '💖', '💕', '💗', '🌸'];
+
+        // Генерация падающих сердечек на фоне
+        function createFallingHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('bg-heart');
+            heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            
+            const size = Math.random() * 16 + 14; // от 14px до 30px
+            const left = Math.random() * 100;
+            const duration = Math.random() * 4 + 5; // от 5 до 9 секунд
+
+            heart.style.fontSize = `${size}px`;
+            heart.style.left = `${left}vw`;
+            heart.style.animationDuration = `${duration}s`;
+
+            container.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+// Запускаем фоновый снегопад из сердечек
+        setInterval(createFallingHeart, 450);
+        for (let i = 0; i < 8; i++) {
+            setTimeout(createFallingHeart, i * 250);
+        }
+
+        // Салют из сердечек при нажатии на кнопку
+        function launchHeartFireworks(originX, originY) {
+            const count = 45;
+            for (let i = 0; i < count; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('burst-heart');
+                particle.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+
+                // Случайный разлет во все стороны (больше вверх)
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 240 + 60;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance - 90;
+                const rot = (Math.random() - 0.5) * 360;
+                const size = Math.random() * 18 + 16;
+
+                particle.style.left = `${originX}px`;
+                particle.style.top = `${originY}px`;
+                particle.style.fontSize = `${size}px`;
+                particle.style.setProperty('--tx', `${tx}px`);
+                particle.style.setProperty('--ty', `${ty}px`);
+                particle.style.setProperty('--rot', `${rot}deg`);
+
+                document.body.appendChild(particle);
+
+                setTimeout(() => {
+                    particle.remove();
+                }, 1400);
+            }
+        }
+
+        btn.addEventListener('click', (e) => {
+            // Определяем координаты центра кнопки для старта салюта
+            const rect = btn.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            launchHeartFireworks(centerX, centerY);
+
+            // Показываем надпись и меняем текст кнопки
+const secret = document.querySelector('[class*="secret"], [id*="secret"], [class*="message"], [id*="message"], .hidden');
+    if (secret) {
+        secret.style.display = 'block';
+        secret.style.opacity = '1';
+    }
+    btn.innerText = 'Я тебя очень люблю, мамочка! ❤️';
+});
+</script>
+</body>
+</html>
